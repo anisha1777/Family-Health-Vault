@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Family Medical Vault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+    <!-- Top Navigation -->
+    <nav class="top-navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+                    <rect width="40" height="40" rx="8" fill="#0EA5E9" />
+                    <path d="M20 10V30M10 20H30" stroke="white" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <span>Family Medical Vault</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-search">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                        d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" />
+                </svg>
+                <input type="text" id="searchInput" placeholder='Try "diabetes reports" or "mom\' s prescriptions"'>
+            </div>
+            <button class="btn-primary" onclick="openUploadModal()">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                        d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                        clip-rule="evenodd" />
+                </svg>
+                Upload
+            </button>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=John+Doe&background=0EA5E9&color=fff" alt="User">
+                <div class="user-info">
+                    <div class="user-name">John Doe</div>
+                    <div class="user-role">Admin</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Dashboard</h3>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <div class="nav-section-title">MAIN MENU</div>
+                <a href="#dashboard" class="nav-item active" onclick="showSection('dashboard')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                    </svg>
+                    <span>Overview</span>
+                </a>
+                <a href="#documents" class="nav-item" onclick="showSection('documents')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                        <path fill-rule="evenodd"
+                            d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span>All Documents</span>
+                    <span class="badge" id="docBadge">24</span>
+                </a>
+                <a href="#members" class="nav-item" onclick="showSection('members')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                    </svg>
+                    <span>Family Members</span>
+                    <span class="badge" id="memberBadge">5</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">QUICK ACTIONS</div>
+                <a href="#" class="nav-item" onclick="event.preventDefault(); openUploadModal();">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z" />
+                    </svg>
+                    <span>Upload Document</span>
+                </a>
+                <a href="#" class="nav-item" onclick="event.preventDefault(); openAddMemberModal();">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                    </svg>
+                    <span>Add Family Member</span>
+                </a>
+                <a href="emergency.html" class="nav-item emergency">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span>Emergency Access</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-section-title">SETTINGS</div>
+                <a href="#settings" class="nav-item" onclick="showSection('settings')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <div class="dashboard-content section-content active" id="section-dashboard">
+            <!-- Welcome Header -->
+            <div class="welcome-header">
+                <h1>Welcome back, John! 👋</h1>
+                <p>Here's what's happening with your family's health records today.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon documents">
+                        <svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                            <path fill-rule="evenodd"
+                                d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Total Documents</div>
+                        <div class="stat-value" id="statDocuments">24</div>
+                        <div class="stat-change positive">+3 this week</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon members">
+                        <svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Family Members</div>
+                        <div class="stat-value" id="statMembers">5</div>
+                        <div class="stat-change">All active</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon storage">
+                        <svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M3 12v3c0 1.657 3.134 3 7 3s7-1.343 7-3v-3c0 1.657-3.134 3-7 3s-7-1.343-7-3z" />
+                            <path d="M3 7v3c0 1.657 3.134 3 7 3s7-1.343 7-3V7c0 1.657-3.134 3-7 3S3 8.657 3 7z" />
+                            <path d="M17 5c0 1.657-3.134 3-7 3S3 6.657 3 5s3.134-3 7-3 7 1.343 7 3z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Storage Used</div>
+                        <div class="stat-value" id="statStorage">2.4 GB</div>
+                        <div class="stat-change">of 5 GB free</div>
+                    </div>
+                </div>
+
+                <div class="stat-card emergency-card">
+                    <div class="stat-icon emergency-icon">
+                        <svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Emergency Ready</div>
+                        <div class="stat-value" id="statEmergency">5 Profiles</div>
+                        <a href="emergency.html" class="emergency-link">View Profiles →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="section">
+                <div class="section-header-dash">
+                    <h2>Recent Documents</h2>
+                    <a href="#documents" class="view-all" onclick="showSection('documents')">View all →</a>
+                </div>
+                <div class="documents-grid" id="recentDocuments">
+                    <!-- Documents will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section">
+                <h2>Quick Actions</h2>
+                <div class="actions-grid">
+                    <a href="#" class="action-card" onclick="event.preventDefault(); openUploadModal();">
+                        <div class="action-icon">📤</div>
+                        <h3>Upload Document</h3>
+                        <p>Add new medical records</p>
+                    </a>
+                    <a href="#" class="action-card" onclick="event.preventDefault(); openAddMemberModal();">
+                        <div class="action-icon">👥</div>
+                        <h3>Add Family Member</h3>
+                        <p>Invite to your vault</p>
+                    </a>
+                    <a href="#" class="action-card"
+                        onclick="event.preventDefault(); document.getElementById('searchInput').focus();">
+                        <div class="action-icon">🔍</div>
+                        <h3>Smart Search</h3>
+                        <p>Find documents instantly</p>
+                    </a>
+                    <a href="emergency.html" class="action-card emergency-action">
+                        <div class="action-icon">🚨</div>
+                        <h3>Emergency Mode</h3>
+                        <p>Quick access to critical info</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Documents Section -->
+        <div class="dashboard-content section-content" id="section-documents">
+            <div class="section">
+                <div class="section-header-dash">
+                    <h2>All Documents</h2>
+                    <button class="btn-primary" onclick="openUploadModal()">
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Upload New
+                    </button>
+                </div>
+                <div class="documents-grid" id="allDocuments">
+                    <!-- All documents will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Family Members Section -->
+        <div class="dashboard-content section-content" id="section-members">
+            <div class="section">
+                <div class="section-header-dash">
+                    <h2>Family Members</h2>
+                    <button class="btn-primary" onclick="openAddMemberModal()">
+                        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                            <path
+                                d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                        </svg>
+                        Add Member
+                    </button>
+                </div>
+                <div class="members-grid" id="allMembers">
+                    <!-- Members will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div class="dashboard-content section-content" id="section-settings">
+            <div class="section">
+                <h2>Settings</h2>
+                <div class="settings-card">
+                    <h3>Data Management</h3>
+                    <button class="btn-secondary" onclick="exportData()">Export All Data</button>
+                    <button class="btn-danger" onclick="clearAllData()">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Document View Modal -->
+    <div id="documentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Document Title</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="document-preview">
+                    <div class="preview-placeholder">
+                        <svg width="100" height="100" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                            <path fill-rule="evenodd"
+                                d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        <p>Document Preview</p>
+                        <small id="modalFileInfo"></small>
+                    </div>
+                    <div class="document-details">
+                        <div class="detail-row">
+                            <strong>Type:</strong> <span id="modalType">Medical Report</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong>Date:</strong> <span id="modalDate">January 15, 2025</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong>Member:</strong> <span id="modalMember">Mother</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong>Category:</strong> <span id="modalCategory">Diabetes</span>
+                        </div>
+                        <div class="detail-row">
+                            <strong>Size:</strong> <span id="modalSize">1.2 MB</span>
+                        </div>
+                    </div>
+                    <div class="ai-summary">
+                        <h3>✨ AI Analysis</h3>
+                        <div id="modalExtracted"></div>
+                        <p id="modalSummary">Blood glucose levels show improvement. HbA1c at 7.2%. Continue current
+                            medication regimen. Regular monitoring recommended.</p>
+                        <div class="disclaimer-small">⚠️ This summary is informational only and not medical advice.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn-primary" onclick="downloadDoc()">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Medical Document</h2>
+                <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="upload-area" id="uploadArea">
+                    <svg width="64" height="64" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                            d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.753-1.977A4.5 4.5 0 1113.5 13H11V9.413l1.293 1.293a1 1 0 001.414-1.414l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13H5.5z" />
+                    </svg>
+                    <h3>Drag & Drop Files Here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.webp"
+                        style="display: none;">
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">Choose
+                        Files</button>
+                    <p class="file-info">Supports: PDF, JPG, PNG, WebP (Max 50MB)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Family Member</h2>
+                <button class="modal-close" onclick="closeAddMemberModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addMemberForm" onsubmit="addFamilyMember(event)">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" required placeholder="e.g., Jane Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Relation *</label>
+                        <select name="relation" required>
+                            <option value="">Select relation</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Father">Father</option>
+                            <option value="Sister">Sister</option>
+                            <option value="Brother">Brother</option>
+                            <option value="Son">Son</option>
+                            <option value="Daughter">Daughter</option>
+                            <option value="Spouse">Spouse</option>
+                            <option value="Self">Self</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" id="dobInput" name="dob" required placeholder="YYYY-MM-DD">
+                            <small>Age will be calculated automatically</small>
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Group *</label>
+                            <select name="bloodGroup" required>
+                                <option value="">Select</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Known Conditions (optional)</label>
+                        <input type="text" name="conditions"
+                            placeholder="e.g., Diabetes, Hypertension (comma-separated)">
+                        <small>Separate multiple conditions with commas</small>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeAddMemberModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"
+                                style="margin-right: 8px;">
+                                <path
+                                    d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z" />
+                            </svg>
+                            Add Member
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth-check.js"></script>
+    <script src="dashboard-complete.js"></script>
+</body>
+
+</html>

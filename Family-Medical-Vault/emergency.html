@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Access - Family Medical Vault</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="emergency.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="emergency-page">
+    <!-- Emergency Header -->
+    <header class="emergency-header">
+        <div class="container">
+            <div class="emergency-nav">
+                <a href="dashboard.html" class="back-button">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    Back to Dashboard
+                </a>
+                <div class="emergency-badge">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    EMERGENCY MODE
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="emergency-content">
+        <div class="container">
+            <!-- Member Selection -->
+            <section class="member-selection">
+                <h1>Select Family Member</h1>
+                <p class="subtitle">Choose the person to view their emergency medical profile</p>
+
+                <div class="members-grid">
+                    <div class="member-card" onclick="showEmergencyProfile('mother')">
+                        <div class="member-avatar">👩</div>
+                        <h3>Sarah Johnson</h3>
+                        <p class="relation">Mother</p>
+                        <div class="member-info">
+                            <span class="blood-group">A+</span>
+                            <span class="age">58 years</span>
+                        </div>
+                        <div class="critical-badge">2 critical conditions</div>
+                    </div>
+
+                    <div class="member-card" onclick="showEmergencyProfile('father')">
+                        <div class="member-avatar">👨</div>
+                        <h3>Robert Johnson</h3>
+                        <p class="relation">Father</p>
+                        <div class="member-info">
+                            <span class="blood-group">O+</span>
+                            <span class="age">62 years</span>
+                        </div>
+                        <div class="critical-badge">1 critical condition</div>
+                    </div>
+
+                    <div class="member-card" onclick="showEmergencyProfile('self')">
+                        <div class="member-avatar">👤</div>
+                        <h3>John Doe</h3>
+                        <p class="relation">Self</p>
+                        <div class="member-info">
+                            <span class="blood-group">B+</span>
+                            <span class="age">35 years</span>
+                        </div>
+                        <div class="critical-badge">No critical conditions</div>
+                    </div>
+
+                    <div class="member-card" onclick="showEmergencyProfile('sister')">
+                        <div class="member-avatar">👩</div>
+                        <h3>Emily Johnson</h3>
+                        <p class="relation">Sister</p>
+                        <div class="member-info">
+                            <span class="blood-group">A+</span>
+                            <span class="age">32 years</span>
+                        </div>
+                        <div class="critical-badge">No critical conditions</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Emergency Profile (Hidden by default) -->
+            <section class="emergency-profile" id="emergencyProfile" style="display: none;">
+                <div class="profile-header">
+                    <button class="back-to-selection" onclick="hideEmergencyProfile()">
+                        ← Back to Selection
+                    </button>
+                    <div class="profile-actions">
+                        <button class="btn-secondary" onclick="window.print()">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M5 4v3H4a2 2 0 00-2 2v3a2 2 0 002 2h1v2a2 2 0 002 2h6a2 2 0 002-2v-2h1a2 2 0 002-2V9a2 2 0 00-2-2h-1V4a2 2 0 00-2-2H7a2 2 0 00-2 2zm8 0H7v3h6V4zm0 8H7v4h6v-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Print
+                        </button>
+                        <button class="btn-primary" onclick="downloadPDF()">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd"
+                                    d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Download PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Critical Information Card -->
+                <div class="critical-info-card">
+                    <div class="profile-identity">
+                        <div class="profile-avatar-large">👩</div>
+                        <div>
+                            <h1 id="profileName">Sarah Johnson</h1>
+                            <p class="profile-relation" id="profileRelation">Mother • 58 years old</p>
+                        </div>
+                    </div>
+
+                    <div class="critical-grid">
+                        <div class="critical-item highlight">
+                            <div class="critical-label">Blood Group</div>
+                            <div class="critical-value large" id="bloodGroup">A+</div>
+                        </div>
+
+                        <div class="critical-item">
+                            <div class="critical-label">Allergies</div>
+                            <div class="critical-value" id="allergies">
+                                <div class="allergy-tag">Penicillin</div>
+                                <div class="allergy-tag">Peanuts</div>
+                            </div>
+                        </div>
+
+                        <div class="critical-item">
+                            <div class="critical-label">Chronic Conditions</div>
+                            <div class="critical-value" id="conditions">
+                                <div class="condition-tag">Type 2 Diabetes</div>
+                                <div class="condition-tag">Hypertension</div>
+                            </div>
+                        </div>
+
+                        <div class="critical-item">
+                            <div class="critical-label">Current Medications</div>
+                            <div class="medications-list" id="medications">
+                                <div class="medication-item">
+                                    <strong>Metformin</strong> - 500mg, Twice daily
+                                </div>
+                                <div class="medication-item">
+                                    <strong>Lisinopril</strong> - 10mg, Once daily
+                                </div>
+                                <div class="medication-item">
+                                    <strong>Aspirin</strong> - 81mg, Once daily
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="emergency-contact">
+                        <h3>Emergency Contact</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Name:</strong> Robert Johnson
+                            </div>
+                            <div class="contact-item">
+                                <strong>Relation:</strong> Spouse
+                            </div>
+                            <div class="contact-item">
+                                <strong>Phone:</strong> +1 (555) 123-4567
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Critical Documents -->
+                <div class="section">
+                    <h2>Recent Critical Documents (Last 3 Months)</h2>
+                    <div class="emergency-documents">
+                        <div class="emergency-doc-card">
+                            <div class="doc-icon">📄</div>
+                            <div class="doc-info">
+                                <h3>Blood Sugar Report - January 2025</h3>
+                                <p class="doc-summary">HbA1c: 7.2% | Fasting glucose: 126 mg/dL</p>
+                                <span class="doc-date">Jan 15, 2025</span>
+                            </div>
+                            <button class="btn-view">View</button>
+                        </div>
+
+                        <div class="emergency-doc-card">
+                            <div class="doc-icon">📄</div>
+                            <div class="doc-info">
+                                <h3>Blood Pressure Log - December 2024</h3>
+                                <p class="doc-summary">Average: 135/85 mmHg | Trend: Stable</p>
+                                <span class="doc-date">Dec 28, 2024</span>
+                            </div>
+                            <button class="btn-view">View</button>
+                        </div>
+
+                        <div class="emergency-doc-card">
+                            <div class="doc-icon">📄</div>
+                            <div class="doc-info">
+                                <h3>Medication Review - December 2024</h3>
+                                <p class="doc-summary">All medications reviewed, no changes needed</p>
+                                <span class="doc-date">Dec 10, 2024</span>
+                            </div>
+                            <button class="btn-view">View</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="emergency-disclaimer">
+                    <svg width="24" height="24" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <div>
+                        <strong>For Emergency Use Only</strong>
+                        <p>This information is current as of the last update. Always verify critical details with the
+                            patient or their designated emergency contact.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="emergency.js"></script>
+</body>
+
+</html>
